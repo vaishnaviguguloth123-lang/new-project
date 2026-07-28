@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Currency Converter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e5e7eb;
+  color: #111827;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #d1d5db;
+}
+
+.container {
+  width: 420px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.back-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e5e7eb;
+  color: #111827;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: 0.2s;
+  width: auto;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:nth-of-type(1) {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+button:nth-of-type(1):hover {
+  background: #bae6fd;
+}
+
+button:nth-of-type(2) {
+  background: #2563eb;
+  color: #fff;
+}
+
+button:nth-of-type(2):hover {
+  background: #1d4ed8;
+}
+
+.result {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 15px;
+  color: #111827;
+  border-left: 4px solid #2563eb;
+}
+
+@media(max-width: 450px) {
+  .container {
+    width: 95%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+
+<div class="container">
+
+  <h2>💱 Currency Converter</h2>
+
+  <input type="number" id="amount" placeholder="Enter amount">
+
+  <select id="fromCurrency"></select>
+  <select id="toCurrency"></select>
+
+  <button onclick="swapCurrencies()">🔄 Swap</button>
+  <button onclick="convertCurrency()">Convert</button>
+
+  <div class="result" id="currencyResult">Result: --</div>
+
+</div>
+
+<script>
+
+const apiURL = "https://api.exchangerate-api.com/v4/latest/USD";
+let rates = {};
+
+async function loadCurrencies() {
+  try {
+    document.getElementById("currencyResult").innerText = "Loading...";
+
+    const res = await fetch(apiURL);
+    const data = await res.json();
+    rates = data.rates;
+
+    const from = document.getElementById("fromCurrency");
+    const to = document.getElementById("toCurrency");
+
+    for (let currency in rates) {
+      from.add(new Option(currency, currency));
+      to.add(new Option(currency, currency));
+    }
+
+    from.value = "USD";
+    to.value = "INR";
+
+    document.getElementById("currencyResult").innerText = "Ready ✅";
+
+  } catch {
+    document.getElementById("currencyResult").innerText = "Error ❌";
+  }
+}
+
+function convertCurrency() {
+  let amount = parseFloat(document.getElementById("amount").value);
+  let from = document.getElementById("fromCurrency").value;
+  let to = document.getElementById("toCurrency").value;
+
+  if (!amount || amount <= 0) {
+    alert("Enter valid amount");
+    return;
+  }
+
+  let usd = amount / rates[from];
+  let result = usd * rates[to];
+
+  document.getElementById("currencyResult").innerText =
+    `Result: ${result.toFixed(2)} ${to}`;
+}
+
+function swapCurrencies() {
+  let from = document.getElementById("fromCurrency");
+  let to = document.getElementById("toCurrency");
+  [from.value, to.value] = [to.value, from.value];
+}
+
+loadCurrencies();
+
+</script>
+
+</body>
+</html>
