@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Metal Price Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e5e7eb;
+  color: #111827;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #d1d5db;
+}
+
+.container {
+  width: 420px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #16a34a;
+  background: #ffffff;
+}
+
+.back-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e5e7eb;
+  color: #111827;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: 0.2s;
+  width: auto;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: #16a34a;
+  color: white;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  background: #15803d;
+}
+
+.result {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 15px;
+  color: #111827;
+  border-left: 4px solid #16a34a;
+}
+
+@media(max-width: 450px) {
+  .container {
+    width: 95%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+
+<div class="container">
+
+  <h2>🥇 Metal Price Calculator</h2>
+
+  <select id="metalType">
+    <option value="gold">Gold</option>
+    <option value="silver">Silver</option>
+    <option value="platinum">Platinum</option>
+  </select>
+
+  <input type="number" id="metalWeight" placeholder="Weight (grams)">
+
+  <button onclick="calculateMetal()">Calculate Value</button>
+
+  <div class="result" id="metalResult">Value: --</div>
+
+</div>
+
+<script>
+
+function calculateMetal() {
+  let weight = parseFloat(document.getElementById("metalWeight").value);
+  let metal = document.getElementById("metalType").value;
+
+  if (!weight || weight <= 0) {
+    alert("Enter valid weight");
+    return;
+  }
+
+  let pricesINR = { gold: 15130.904, silver: 235.097, platinum: 6447.841 };
+  let totalINR = pricesINR[metal] * weight;
+
+  document.getElementById("metalResult").innerText =
+    `Value: ₹${totalINR.toFixed(2)} (${metal})`;
+}
+
+</script>
+
+</body>
+</html>
